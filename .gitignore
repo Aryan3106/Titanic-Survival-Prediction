@@ -1,2 +1,7 @@
 .DS_Store
 .ipynb_checkpoints/
+.DS_Store
+__pycache__/
+*.pyc
+
+frontend/node_modules/

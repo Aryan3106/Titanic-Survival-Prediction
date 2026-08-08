@@ -1,0 +1,170 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #0f172a;
+  color: white;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 60px 20px;
+  background:
+    radial-gradient(circle at top, #1e3a5f 0%, #0f172a 45%);
+}
+
+.container {
+  width: 100%;
+  max-width: 850px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.ship {
+  font-size: 55px;
+  margin-bottom: 10px;
+}
+
+.header h1 {
+  font-size: 42px;
+  margin: 0 0 12px;
+  letter-spacing: -1px;
+}
+
+.header p {
+  color: #94a3b8;
+  font-size: 17px;
+  margin: 0;
+}
+
+.card {
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid #334155;
+  border-radius: 20px;
+  padding: 35px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field.full {
+  grid-column: span 2;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: white;
+  font-size: 15px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+}
+
+.predict-btn {
+  width: 100%;
+  margin-top: 30px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.predict-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.footer {
+  text-align: center;
+  margin-top: 25px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.result {
+  margin-top: 30px;
+  padding: 25px;
+  text-align: center;
+  border-radius: 15px;
+  background: #0f172a;
+  border: 1px solid #334155;
+}
+
+.result h2 {
+  margin: 0 0 15px;
+  font-size: 22px;
+}
+
+.result p {
+  margin: 0;
+  color: #94a3b8;
+}
+
+.probability {
+  margin-top: 10px;
+  font-size: 42px;
+  font-weight: 800;
+}
+
+@media (max-width: 650px) {
+  .page {
+    padding: 35px 15px;
+  }
+
+  .header h1 {
+    font-size: 32px;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: span 1;
+  }
+}
