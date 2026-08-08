@@ -2,23 +2,30 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 import joblib
+import os
 
 app = FastAPI()
 
+# CORS
 app.add_middleware(
     CORSMiddleware,
-   allow_origins=[
-    "http://localhost:5173",
-    "https://titanic-survival-prediction-six.vercel.app",
-],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://titanic-survival-prediction-six.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-model = joblib.load("../model/titanic_model.pkl")
+# Load ML model
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODEL_PATH = os.path.join(BASE_DIR, "model", "titanic_model.pkl")
+
+model = joblib.load(MODEL_PATH)
 
 
+# Input schema
 class Passenger(BaseModel):
     Pclass: int
     Sex: int
@@ -33,7 +40,9 @@ class Passenger(BaseModel):
 
 @app.get("/")
 def home():
-    return {"message": "Titanic Survival Prediction API is running!"}
+    return {
+        "message": "Titanic Survival Prediction API is running!"
+    }
 
 
 @app.post("/predict")
